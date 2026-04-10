@@ -1,0 +1,12 @@
+name: gitlab-toolkit
+arch: ${GOARCH}
+platform: linux
+version: ${VERSION}
+maintainer: ailiev
+description: Web UI tool for managing GitLab tags and cleaning up CI artifacts
+license: MIT
+contents:
+  - src: gitlab-toolkit
+    dst: /usr/bin/gitlab-toolkit
+    file_info:
+      mode: 0755

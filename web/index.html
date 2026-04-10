@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GitLab Toolkit</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>GitLab Toolkit</h1>
+            <span class="repo-info" id="repo-info">loading...</span>
+        </header>
+
+        <div class="tab-bar">
+            <button class="tab active" data-tab="tags">Tags</button>
+            <button class="tab" data-tab="artifacts">Artifacts</button>
+        </div>
+
+        <div id="error-banner" class="error-banner" style="display:none"></div>
+
+        <!-- Tags Tab -->
+        <div class="tab-content active" id="tab-tags">
+            <div class="toolbar">
+                <input type="text" id="tags-filter" class="filter-input" placeholder="Filter tags...">
+            </div>
+
+            <div class="list-header">
+                <label><input type="checkbox" id="tags-select-all"> Select All</label>
+                <span id="tags-selected-count">Selected: 0</span>
+            </div>
+
+            <div class="item-list" id="tags-list">
+                <div class="loading">Loading tags...</div>
+            </div>
+
+            <div class="controls">
+                <div class="scope-selector">
+                    <span>Delete:</span>
+                    <label><input type="radio" name="tags-scope" value="local"> Local only</label>
+                    <label><input type="radio" name="tags-scope" value="remote"> Remote only</label>
+                    <label><input type="radio" name="tags-scope" value="both" checked> Both</label>
+                </div>
+                <div class="actions">
+                    <button class="btn btn-delete" id="tags-delete-btn" disabled>Delete Selected (0)</button>
+                    <button class="btn btn-secondary" id="tags-refresh-btn">Refresh</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Artifacts Tab -->
+        <div class="tab-content" id="tab-artifacts">
+            <div class="toolbar">
+                <input type="text" id="artifacts-filter" class="filter-input" placeholder="Filter by job name or branch...">
+                <select id="artifacts-age-filter" class="age-filter">
+                    <option value="0">All ages</option>
+                    <option value="7">Older than 7 days</option>
+                    <option value="30">Older than 30 days</option>
+                    <option value="90">Older than 90 days</option>
+                    <option value="180">Older than 180 days</option>
+                    <option value="365">Older than 1 year</option>
+                </select>
+            </div>
+
+            <div class="list-header">
+                <label><input type="checkbox" id="artifacts-select-all"> Select All</label>
+                <div class="stats">
+                    <span id="artifacts-total-size">Total: 0 B</span>
+                    <span id="artifacts-selected-size">Free: 0 B</span>
+                    <span id="artifacts-selected-count">Selected: 0</span>
+                </div>
+            </div>
+
+            <div class="item-list" id="artifacts-list">
+                <div class="loading">Loading artifacts...</div>
+            </div>
+
+            <div class="pagination" id="artifacts-pagination">
+                <button class="btn btn-secondary btn-sm" id="artifacts-prev-btn" disabled>&laquo; Prev</button>
+                <span class="page-info" id="artifacts-page-info">Page 1 / 1</span>
+                <button class="btn btn-secondary btn-sm" id="artifacts-next-btn" disabled>Next &raquo;</button>
+                <select id="artifacts-per-page" class="age-filter">
+                    <option value="25">25 / page</option>
+                    <option value="50" selected>50 / page</option>
+                    <option value="100">100 / page</option>
+                    <option value="200">200 / page</option>
+                </select>
+            </div>
+
+            <div class="controls">
+                <div class="actions">
+                    <button class="btn btn-delete" id="artifacts-delete-btn" disabled>Delete Selected (0)</button>
+                    <button class="btn btn-secondary" id="artifacts-select-old-btn">Select All Older Than 30d</button>
+                    <button class="btn btn-secondary" id="artifacts-refresh-btn">Refresh</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="modal-overlay">
+        <div class="modal">
+            <div id="modal-body"></div>
+            <div class="modal-actions">
+                <button class="btn btn-cancel" id="modal-cancel">Cancel</button>
+                <button class="btn btn-delete" id="modal-confirm">Delete</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

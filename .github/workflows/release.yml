@@ -1,0 +1,59 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+
+      - name: Build amd64
+        env:
+          CGO_ENABLED: "0"
+          GOOS: linux
+          GOARCH: amd64
+        run: go build -ldflags="-s -w" -o gitlab-toolkit .
+
+      - name: Install nfpm
+        run: go install github.com/goreleaser/nfpm/v2/cmd/nfpm@latest
+
+      - name: Extract version
+        id: version
+        run: echo "version=${GITHUB_REF_NAME#v}" >> "$GITHUB_OUTPUT"
+
+      - name: Build deb (amd64)
+        env:
+          VERSION: ${{ steps.version.outputs.version }}
+          GOARCH: amd64
+        run: nfpm package --packager deb --target gitlab-toolkit_${VERSION}_amd64.deb
+
+      - name: Build arm64
+        env:
+          CGO_ENABLED: "0"
+          GOOS: linux
+          GOARCH: arm64
+        run: go build -ldflags="-s -w" -o gitlab-toolkit .
+
+      - name: Build deb (arm64)
+        env:
+          VERSION: ${{ steps.version.outputs.version }}
+          GOARCH: arm64
+        run: nfpm package --packager deb --target gitlab-toolkit_${VERSION}_arm64.deb
+
+      - name: Create GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          generate_release_notes: true
+          files: |
+            gitlab-toolkit_*.deb
